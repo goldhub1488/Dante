@@ -70,6 +70,9 @@ class HUD:
         # Interaction prompt
         self._prompt: Optional[str] = None
 
+        # Lock-on target reference (for name display)
+        self._lock_on_target = None
+
     # ── External setters ─────────────────────────────────────────────────────
 
     def notify_combat(self):
@@ -93,6 +96,9 @@ class HUD:
 
     def set_prompt(self, text: Optional[str]):
         self._prompt = text
+
+    def set_lock_on(self, target) -> None:
+        self._lock_on_target = target
 
     # ── Update ───────────────────────────────────────────────────────────────
 
@@ -135,6 +141,7 @@ class HUD:
         self._draw_locket(surface, dante)
         self._draw_verse_slot(surface, dante)
         self._draw_corruption(surface, dante)
+        self._draw_lock_on_name(surface)
 
     def _draw_resource_bars(self, surface: pygame.Surface, dante: "Dante"):
         a = self._alpha
@@ -266,6 +273,13 @@ class HUD:
         label = f"{gl} {verse.name}  [{verse.meter_cost:.0f}m]"
         ls = self._font_sm.render(label, True, col)
         surface.blit(ls, (x, y))
+
+    def _draw_lock_on_name(self, surface: pygame.Surface):
+        t = self._lock_on_target
+        if t is None or not t.alive:
+            return
+        s = self._font_sm.render(f"◎ {t.name}", True, GOLD)
+        surface.blit(s, ((SCREEN_W - s.get_width()) // 2, HUD_MARGIN))
 
     def _draw_corruption(self, surface: pygame.Surface, dante: "Dante"):
         tier = dante.verse_book.corruption_tier

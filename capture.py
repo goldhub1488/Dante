@@ -41,7 +41,9 @@ save("01_main_menu")
 
 # ── 2. Prologue beat 1 — Vespers ─────────────────────────────────────────────
 print("Prologue — beat 1 …")
-game._handle_keydown(type('E', (), {'key': pygame.K_RETURN})())   # BEGIN
+# Simulate pressing Enter to start — post a KEYDOWN event
+ev = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=0, unicode="\r")
+pygame.event.post(ev)
 tick(80)
 save("02_prologue_vespers")
 
@@ -73,9 +75,12 @@ save("06_vestibule")
 # ── 7. Move Dante around ─────────────────────────────────────────────────────
 print("Moving Dante …")
 if game.dante:
-    game.dante.controller.request_move(1, 0)
+    from src.constants import MOVE_SPEED
+    game.dante.vx = MOVE_SPEED
+    game.dante.set_state(EntityState.MOVING)
     tick(60)
-    game.dante.controller.request_move(0, 1)
+    game.dante.vx = 0
+    game.dante.vy = MOVE_SPEED
     tick(60)
     game.dante.stop()
     game.dante.set_state(EntityState.IDLE)

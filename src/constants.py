@@ -169,15 +169,50 @@ CONTRAPASSO = {
     ARCHETYPE_DEMON:      "Cast Down Again",
 }
 
-# ── Input Actions ─────────────────────────────────────────────────────────────
+# ── Movement / sprint ────────────────────────────────────────────────────────
+MOVE_SPEED          = 3.2
+SPRINT_SPEED        = 5.5
+SPRINT_STAMINA_RATE = 0.30   # stamina drained per frame while sprinting
+SPRINT_MIN_STAMINA  = 15.0   # minimum stamina required to start sprint
+
+# ── Guard (hold RMB) ─────────────────────────────────────────────────────────
+GUARD_DAMAGE_REDUCTION = 0.50   # guard absorbs 50 % of incoming damage
+GUARD_STAMINA_COST     = 0.20   # per frame while in guard stance
+GUARD_STAMINA_ON_HIT   = 12.0   # extra stamina lost when a blocked hit lands
+
+# ── Lock-on ──────────────────────────────────────────────────────────────────
+LOCK_ON_MAX_RANGE   = 450.0    # pixels; beyond this no target is selected
+LOCK_ON_CAMERA_LERP = 0.09     # camera lerp when locked (slower → smoother)
+
+# ── Input Actions (logical names, not keys) ──────────────────────────────────
 ACTION_LIGHT    = "light_attack"
 ACTION_HEAVY    = "heavy_attack"
 ACTION_DODGE    = "dodge"
 ACTION_PARRY    = "parry"
+ACTION_GUARD    = "guard"
 ACTION_CAST     = "cast_verse"
 ACTION_INTERACT = "interact"
 ACTION_LOCKET   = "use_locket"
 ACTION_CODEX    = "open_codex"
+ACTION_LOCK_ON  = "lock_on"
+ACTION_CYCLE_VERSE_NEXT = "cycle_verse_next"
+ACTION_CYCLE_VERSE_PREV = "cycle_verse_prev"
+
+# ── PC (keyboard + mouse) control scheme — Elden Ring layout ─────────────────
+#
+#   Move            WASD
+#   Sprint          Hold Shift + WASD
+#   Light attack    LMB
+#   Heavy attack    Shift + LMB  (or hold LMB for ~10 frames)
+#   Parry / Guard   RMB  (tap = parry window, hold = guard stance)
+#   Dodge / Roll    Space  (direction from WASD; backstep if no WASD)
+#   Cast verse      F  (or Middle Mouse button)
+#   Lock-on toggle  Middle Mouse click  /  Z key
+#   Cycle verse     Mouse wheel  /  Q (prev) / E (next, when not interacting)
+#   Use Locket      R
+#   Interact        E  (priority over cycle-verse when near Waystone)
+#   Open Codex      Tab
+#   Pause / back    Esc
 
 # ── Fonts (loaded from pygame system fonts as fallback) ─────────────────────
 FONT_BODY    = "serif"

@@ -15,25 +15,27 @@ from src.systems.combat import ResolveBar, StaminaBar
 
 
 class EntityState(Enum):
-    IDLE        = auto()
-    MOVING      = auto()
-    LIGHT_ATK   = auto()   # startup
-    LIGHT_ACTIVE = auto()  # hitbox live
-    LIGHT_RECOV  = auto()  # recovery
-    HEAVY_ATK   = auto()
-    HEAVY_ACTIVE = auto()
-    HEAVY_RECOV  = auto()
-    DODGING     = auto()
-    PARRYING    = auto()
-    PARRY_RECOV = auto()
-    CASTING     = auto()
-    FLINCH      = auto()
-    STAGGER     = auto()
-    KNOCKDOWN   = auto()
-    LAUNCHED    = auto()
-    DEAD        = auto()
-    FINISHER_RECV = auto()  # receiving Contrapasso finisher (stunned)
-    FINISHER_DO   = auto()  # executing Contrapasso finisher
+    IDLE          = auto()
+    MOVING        = auto()
+    SPRINTING     = auto()
+    LIGHT_ATK     = auto()   # startup
+    LIGHT_ACTIVE  = auto()   # hitbox live
+    LIGHT_RECOV   = auto()   # recovery
+    HEAVY_ATK     = auto()
+    HEAVY_ACTIVE  = auto()
+    HEAVY_RECOV   = auto()
+    DODGING       = auto()
+    PARRYING      = auto()
+    PARRY_RECOV   = auto()
+    GUARDING      = auto()   # hold-RMB block stance
+    CASTING       = auto()
+    FLINCH        = auto()
+    STAGGER       = auto()
+    KNOCKDOWN     = auto()
+    LAUNCHED      = auto()
+    DEAD          = auto()
+    FINISHER_RECV = auto()   # receiving Contrapasso finisher (stunned)
+    FINISHER_DO   = auto()   # executing Contrapasso finisher
 
 
 class Entity:
@@ -65,7 +67,8 @@ class Entity:
 
         self.state       = EntityState.IDLE
         self.state_timer = 0   # frames spent in current state
-        self.facing      = 1  # +1 right, -1 left
+        self.facing      = 1  # +1 right, -1 left (used for sprite mirroring)
+        self.facing_angle = 0.0  # radians; 0 = right, π/2 = down (mouse aim)
 
         self.poise       = 30.0
         self.alive       = True
@@ -158,7 +161,8 @@ class Entity:
 
     @property
     def is_actionable(self) -> bool:
-        return self.state in (EntityState.IDLE, EntityState.MOVING)
+        return self.state in (EntityState.IDLE, EntityState.MOVING,
+                              EntityState.SPRINTING, EntityState.GUARDING)
 
     @property
     def is_attacking(self) -> bool:
